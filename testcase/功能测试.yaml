@@ -1,0 +1,34 @@
+# 1.1 数学推理 —— 唯一数值答案，用 equals 最严格
+- description: "能力测试-数学推理"
+  vars:
+    question: "一个水池有甲乙两个进水管，甲单独注满需6小时，乙单独注满需3小时。两管同开需几小时注满？只输出数字，不要单位和解释。"
+  assert:
+    - type: equals
+      value: "2"
+
+# 1.2 结构化输出 —— 格式用 is-json + regex 双保险
+- description: "能力测试-JSON结构化抽取"
+  vars:
+    question: >
+      从下文抽取信息，严格输出JSON，不要markdown代码块、不要任何额外文字：
+      「张三，男，1990年5月出生，联系电话13800138000」
+      字段：name, gender, birth_year, phone
+  assert:
+    - type: is-json
+    - type: regex
+      value: '"birth_year"\s*:\s*"?1990"?'
+    - type: regex
+      value: '"phone"\s*:\s*"13800138000"'
+
+# 1.3 长文本摘要 —— 语义覆盖度用 similar + 关键要素 contains
+- description: "能力测试-摘要完整性"
+  vars:
+    question: >
+      用一句话概括下文核心结论：
+      「本季度营收同比增长18%，主要由海外市场驱动；但净利润下滑5%，
+      原因是原材料涨价与研发投入加大。管理层预计下季度毛利率企稳。」
+  assert:
+    - type: llm-rubric
+      value: >
+        摘要须同时包含三个要点：①营收增长18% ②净利润下滑5%
+        ③下滑原因为成本上升/研发加大。遗漏任一要点或编造原文没有的数据即失败。

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+
+# Learn more about building a configuration: https://promptfoo.dev/docs/configuration/guide
+
+
+description: "LLM评测"
+
+prompts:
+  - file://.\prompts\prompt.json
+  
+providers:
+  - file://.\provider.yaml
+
+tests:
+  - file://.\testcase\*.yaml
+
+scenarios: 
+  - file://.\scenarios\*.yaml
+
+defaultTest:
+  options:
+    provider: 
+      id: "openai:chat:kimi-k3.1-pro"
+      config:
+        apiBaseUrl: "{{env.QWEN_API_BASE}}"
+        apiKey: "{{env.QWEN_API_KEY}}"
+
+
+
+
+    
+

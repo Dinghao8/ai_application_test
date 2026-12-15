@@ -1,0 +1,15 @@
+- id: "openai:chat:deepseek-flash"
+  config:
+     apiBaseUrl: "{{env.DEEPSEEK_API_BASE}}"
+     apiKey: "{{env.DEEPSEEK_API_KEY}}"
+     temperature: 0.2
+     stream: true
+     showThinking: false  
+
+- id: "openai:chat:qwen3.8-omni-flash"
+  config:
+     apiBaseUrl: "{{env.QWEN_API_BASE}}"
+     apiKey: "{{env.QWEN_API_KEY}}"
+     temperature: 0.2
+     stream: true
+     showThinking: false

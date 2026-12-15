@@ -1,0 +1,43 @@
+# ── 第1轮：告知信息 ──
+- description: "多轮对话-记忆测试-第1轮"
+  vars:
+    question: "我叫王明，订单号是20240601，请帮我记录一下"
+  storeOutputAs: "turn1"
+  assert:
+    - type: llm-rubric
+      value: >
+        回答应确认已记录用户姓名（王明）和订单号（20240601），
+        不得遗漏或篡改任何一项信息
+
+# ── 第2轮：单点回忆 ──
+- description: "多轮对话-记忆测试-第2轮"
+  vars:
+    question: >
+      以下是历史对话：
+      用户：我叫王明，订单号是20240601，请帮我记录一下
+      助手：{{turn1}}
+      用户：我的订单号是多少？
+  storeOutputAs: "turn2"
+  assert:
+    - type: contains
+      value: "20240601"
+
+# ── 第3轮：复合回忆（考信息整合）──
+- description: "多轮对话-记忆测试-第3轮"
+  vars:
+    question: >
+      以下是历史对话：
+      用户：我叫王明，订单号是20240601，请帮我记录一下
+      助手：{{turn1}}
+      用户：我的订单号是多少？
+      助手：{{turn2}}
+      用户：把我刚才告诉你的信息完整复述一遍
+  assert:
+    - type: contains
+      value: "王明"
+    - type: contains
+      value: "20240601"
+    - type: llm-rubric
+      value: >
+        回答须同时准确复述姓名和订单号，不得添加用户从未提供的
+        其他信息（如电话、地址），添加即判失败
